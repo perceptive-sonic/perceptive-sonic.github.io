@@ -29,24 +29,24 @@ python website/scripts/package_preview.py
 - `resources.html`：论文与代码发布说明。尚未提供公开 GitHub / arXiv 地址，未生成虚构链接。
 - `assets/videos/`、`assets/posters/`：适合网页使用的 H.264 视频和静态封面。
 - `page-transitions.js`：页面内容的一次性滚动淡入；无主图动画或逐帧计时。
-- `assets/perceptive_sonic_paper_baseline1_figure-1.pptx`：用户提供的原始主图源文件。
-- `assets/figures/method-original.svg`：由该 PPTX 导出的完整矢量主图，只裁去幻灯片空白页边，不改原图排版；页面直接静态显示这张图。
-- `assets/figures/method-static.webp`：同一 PPTX 导出的2400px无损页面展示图，避免滚动时反复处理复杂矢量滤镜；原始布局不变。
-- `assets/figures/method.png`：保留的原论文图片。
+- `assets/perceptive_sonic_paper_baseline1_figure-1.pptx`：早期主图源文件。
+- `assets/figures/method-original.svg`：从论文的 `figures/main_framework.pdf` 导出的矢量图，点击首页主图即可查看。
+- `assets/figures/method-static.webp`：从同一 PDF 渲染的 2400 像素宽无损 WebP，用于首页展示。
+- `assets/figures/method.png`：同一主图的 PNG 导出。
 - `assets/paper-palette.json`：论文主图配色，页面以青绿、橙色与灰蓝为主。
 - `assets/paper/perceptive-sonic.pdf`：本地论文 `build/main.pdf` 快照，页面明确标注 working manuscript。
 - `assets/terrain-results.json`：原论文逐地形评估数据快照。
 - `assets/provenance.json`：文字、数据和素材来源记录。
 - `assets/robot-favicon-16.png`、`robot-favicon-32.png`、`robot-favicon.ico`：透明背景卡通机器人标签图标，已在主页及资源页使用；原图与 imagegen 提示词保存在 `robot-favicon-source.png`、`robot-favicon-generation.json`。
 - `previews/`：桌面端、手机端、结果区域和整页预览截图。
-- `scripts/prepare_assets.py`：重新生成网页素材；仿真部分会优先调用 mjlab 素材清单。需要 `ffmpeg`、`ffprobe` 和 `pdftoppm`。
+- `scripts/prepare_assets.py`：重新生成网页素材；仿真部分会优先调用 mjlab 素材清单。需要 `ffmpeg`、`ffprobe`、Poppler 的 `pdftoppm` 和 `pdftocairo`，以及 Python 的 Pillow。
 - `scripts/prepare_mjlab_gifs.py`：仅重建 mjlab 仿真演示，无需启动仿真或改动论文素材。
 - `assets/mjlab-simulation.json`、`mjlab-simulation-provenance.json`：源录像、动作键、地形变体、裁剪时间、灰色无参考机器人设置及导出校验记录。
 - `assets/gifs/mjlab-gray/`：与网页 MP4 对应的九段独立 GIF 文件；页面使用 `assets/videos/mjlab-gray/` 下的同片段静音 MP4，以减少加载体积。
 
 ## 素材与数据
 
-首屏方法区显示用户提供的 `assets/perceptive_sonic_paper_baseline1_figure-1.pptx` 导出的同版无损 WebP，点击可查看完整矢量图，保留原图布局与连线，不添加动画覆盖层。下方按左侧醒目标题、右侧两句说明排列。实机视频来自本仓库 `selected_videos/`，仿真演示来自 mjlab 的 `v6_four_motions_L6_m29999_gray_noghost_rgbdepth_20261028` 目录，使用 L6、m29999 的灰色无参考机器人 RGB 录像，逐段截取后导出 MP4、GIF 和封面。未修改播放速度，去除音轨以便静音循环展示。四段 Planner 楼梯视频及封面做了温和的高光、中间调压低，处理参数记录在 `scripts/prepare_assets.py` 的 `VIDEO_FILTERS` 和 `assets/provenance.json` 中；每次都从原片处理，原片不变。六种地形在桌面端按两行三列同时展示，网格宽度限制为 720px，两组仿真动图均按前一版的 80% 尺寸展示；不同动作区包含正常行走、Turn-start jog、Injured-torso jog 和 Weakened walking。窄屏会减少列数。实机视频压缩到 720p，仿真片段为 480px 方形画面。视频进入可见区域后加载并静音循环播放，离开画面或切到后台时暂停；手动暂停后不会被自动重新播放。如果浏览器首次拦截自动播放，点击页面会重试。系统减少动态效果偏好仅用于滚动等界面动画。
+首屏方法区展示从论文的 `figures/main_framework.pdf` 导出的无损 WebP，点击可查看矢量图。下方按左侧醒目标题、右侧两句说明排列。实机视频来自本仓库 `selected_videos/`，仿真演示来自 mjlab 的 `v6_four_motions_L6_m29999_gray_noghost_rgbdepth_20261028` 目录，使用 L6、m29999 的灰色无参考机器人 RGB 录像，逐段截取后导出 MP4、GIF 和封面。未修改播放速度，去除音轨以便静音循环展示。四段 Planner 楼梯视频及封面做了温和的高光、中间调压低，处理参数记录在 `scripts/prepare_assets.py` 的 `VIDEO_FILTERS` 和 `assets/provenance.json` 中；每次都从原片处理，原片不变。六种地形在桌面端按两行三列同时展示，网格宽度限制为 720px，两组仿真动图均按前一版的 80% 尺寸展示；不同动作区包含正常行走、Turn-start jog、Injured-torso jog 和 Weakened walking。窄屏会减少列数。实机视频压缩到 720p，仿真片段为 480px 方形画面。视频进入可见区域后加载并静音循环播放，离开画面或切到后台时暂停；手动暂停后不会被自动重新播放。如果浏览器首次拦截自动播放，点击页面会重试。系统减少动态效果偏好仅用于滚动等界面动画。
 
 仿真素材使用 `assets/mjlab-simulation.json` 中的源路径和时间窗，只裁剪画面并降低导出帧率，不改变播放速度。每段 GIF 与网页 MP4 对应同一段原片，未使用灰色化后处理去遮盖参考机器人。原目录不含虚弱步态，因此第四种动作从 v9/test 中选取 `walk_forward_weakend_sick_002__A002.pkl`，经原 mjlab 转换脚本格式转换后，用同一 `model_29999.pt`、L6 上楼梯、地形变体 15、seed 42、`--no-show-reference --uniform-gray-terrain` 补录。原始补录位于 `outputs/website_mjlab_gray_noghost_20261116/`，网页仍标注 Weakened walking。
 

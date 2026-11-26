@@ -366,7 +366,7 @@
     }
   ],
   "manuscript": "perceptive_sonic_paper/build/main.pdf (working manuscript)",
-  "method_figure": "perceptive_sonic_paper/figures/figure-1.pdf (Figure 2 in the manuscript)",
+  "method_figure": "perceptive_sonic_paper/figures/main_framework.pdf (Figure 2 in the manuscript)",
   "results": "perceptive_sonic_paper/figures/sonic_residual_terrain_success_data.json",
   "text_sources": [
     "perceptive_sonic_paper/main.tex",
@@ -377,16 +377,6 @@
     "perceptive_sonic_paper/tables/hardware.tex"
   ],
   "palette": "perceptive_sonic_paper/figures/paper_palette.json",
-  "method_figure_pptx": {
-    "source": "assets/perceptive_sonic_paper_baseline1_figure-1.pptx",
-    "source_sha256": "9e81c111d0a14c7c2d2dfbf87dfd943f2017baa1fad3035ff37984725729ab8e",
-    "output": "assets/figures/method-original.svg",
-    "export": "LibreOffice PDF, then pdftocairo SVG; slide whitespace trimmed via viewBox only",
-    "viewBox": "0 64 1152 445",
-    "layout": "Original slide layout preserved; raster display with scroll-driven opacity covers; SVG retained for full-size viewing",
-    "display_image": "assets/figures/method-static.webp",
-    "display_export": "Same PPTX PDF rendered at 150 dpi; crop x=0,y=133,width=2400,height=927; lossless WebP"
-  },
   "simulation_media": {
     "backend": "MuJoCo / mjlab",
     "checkpoint": "/home/S9064229/humanoid_oppo/oppo_grail/logs/rsl_rl/student/dagger/2026-10-15_11-26-17_postrack_dagger_r0_d2cv9_proprioq_pathprog050_tok10temporal_actorl_m28500_env4096_motion4096_30k_dist2_g0g1/model_29999.pt",

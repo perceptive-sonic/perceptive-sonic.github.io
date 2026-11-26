@@ -5,8 +5,11 @@ from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
+
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "website"
@@ -63,6 +66,22 @@ def encode(item):
     return provenance
 
 
+def export_paper_assets(paper):
+    figure = paper / "figures/main_framework.pdf"
+    figures = ASSETS / "figures"
+    svg = figures / "method-original.svg"
+    run("pdftocairo", "-svg", figure, svg)
+    # Fit the standalone image to the browser viewport using the PDF viewBox.
+    content = svg.read_text(encoding="utf-8")
+    content = re.sub(r'(<svg\b[^>]*?)width="[^"]+" height="[^"]+"',
+                     r'\g<1>width="100%" height="100%"', content, count=1)
+    svg.write_bytes(content.encode("utf-8"))
+    run("pdftoppm", "-scale-to", "2400", "-singlefile", "-png", figure, figures / "method")
+    with Image.open(figures / "method.png") as image:
+        image.save(figures / "method-static.webp", lossless=True)
+    shutil.copyfile(paper / "build/main.pdf", ASSETS / "paper/perceptive-sonic.pdf")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--paper-root", type=Path,
@@ -86,20 +105,18 @@ def main():
         spec.loader.exec_module(module)
         sources += module.build_assets(simulation_manifest)
 
-    # Render the current PDF, since the adjacent PNG may be an older export.
-    run("pdftoppm", "-scale-to", "2400", "-singlefile", "-png",
-        paper / "figures/figure-1.pdf", ASSETS / "figures/method")
+    export_paper_assets(paper)
     shutil.copyfile(paper / "figures/paper_palette.json", ASSETS / "paper-palette.json")
     shutil.copyfile(paper / "figures/sonic_residual_terrain_success_data.json",
                     ASSETS / "terrain-results.json")
-    shutil.copyfile(paper / "build/main.pdf", ASSETS / "paper/perceptive-sonic.pdf")
     provenance_path = ASSETS / "provenance.json"
     provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
+    provenance.pop("method_figure_pptx", None)
     provenance.update({
         "description": "Website media from selected real-world recordings and mjlab L6 gray_noghost student demonstrations. Original playback speed.",
         "videos": sources,
         "manuscript": "perceptive_sonic_paper/build/main.pdf (working manuscript)",
-        "method_figure": "perceptive_sonic_paper/figures/figure-1.pdf (Figure 2 in the manuscript)",
+        "method_figure": "perceptive_sonic_paper/figures/main_framework.pdf (Figure 2 in the manuscript)",
         "palette": "perceptive_sonic_paper/figures/paper_palette.json",
         "results": "perceptive_sonic_paper/figures/sonic_residual_terrain_success_data.json",
         "text_sources": ["perceptive_sonic_paper/main.tex", "perceptive_sonic_paper/sections/abstract.tex",
