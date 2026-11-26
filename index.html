@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <meta name="description" content="Perceptive SONIC adds terrain-aware residual control to a frozen humanoid behavior foundation model. One depth-based policy for planned and VR-driven whole-body motion on uneven ground.">
+  <meta property="og:title" content="Perceptive SONIC — Terrain-Aware Residual Adaptation">
+  <meta property="og:description" content="Terrain-aware residual adaptation of a frozen behavior foundation model. Real-world deployment on Unitree G1.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/figures/method.png">
+  <title>Perceptive SONIC · Terrain-Aware Whole-Body Control</title>
+  <link rel="icon" href="assets/robot-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/robot-favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="shortcut icon" href="assets/robot-favicon.ico">
+  <link rel="preload" href="assets/figures/method-static.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=20261116-centered-motion">
+  <script src="app.js?v=motion-20261110" defer></script>
+  <script src="page-transitions.js?v=20261111-natural-fade" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7Zm0 0v5h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></symbol>
+  </svg>
+
+  <header class="nav-shell">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Perceptive SONIC home">Perceptive <strong>SONIC</strong></a>
+      <div class="desktop-nav"><a href="#method">Method</a><a href="#real-world">Real robot</a><a href="#terrain">Capabilities</a><a href="#results">Results</a></div>
+      <a class="nav-cta" href="#paper">Paper <svg class="icon"><use href="#external"/></svg></a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </nav>
+    <div id="mobile-menu" class="mobile-menu" hidden><a href="#method">Method</a><a href="#real-world">Real robot</a><a href="#terrain">Capabilities</a><a href="#results">Results</a><a href="#paper">Paper & resources</a></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-copy">
+        <h1 id="hero-title">Perceptive <span>SONIC</span></h1>
+        <p class="hero-description">Terrain-Aware Residual Adaptation<br> of a Frozen Behavior Foundation Model</p>
+      </div>
+      <div class="container authors-block">
+        <p class="authors"><span>Zikun Zhuang<sup>1,2,†</sup></span><span>Ming Lei<sup>2,3,†</sup></span><span>Jun Wang<sup>2</sup></span><span>Malin Wang<sup>2,*</sup></span><span>Zhiyun Lin<sup>1,*</sup></span></p>
+        <p class="affiliations"><span><sup>1</sup> Southern University of Science and Technology</span><span><sup>2</sup> OPPO Research Institute</span><span><sup>3</sup> Shandong University</span></p>
+        <p class="author-note">† This work was done while Zikun Zhuang and Ming Lei were interns at OPPO Research Institute.<br>* Malin Wang and Zhiyun Lin are the corresponding authors.</p>
+      </div>
+      <div class="container hero-actions"><a class="button primary" href="assets/paper/perceptive-sonic.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#document"/></svg> Read the manuscript</a><a class="button text-button" href="#real-world">Watch demonstrations <svg class="icon"><use href="#arrow"/></svg></a></div>
+      <div class="container hero-stage" id="method">
+        <div class="overview-heading"><div class="method-legend" aria-label="Architecture color key"><span class="frozen-key">Frozen prior</span><span class="trainable-key">Trainable residual</span><span class="action-key">Action</span></div></div>
+
+        <figure class="method-figure" id="static-method-figure">
+          <a href="assets/figures/method-original.svg" target="_blank" rel="noopener" aria-label="Open the original paper figure"><span class="method-image-wrap"><img src="assets/figures/method-static.webp" decoding="async" alt="Figure 2: Perceptive SONIC combines a frozen SONIC prior with a privileged terrain teacher and a depth student. Spatial-token and residual-mean supervision transfer terrain adaptation to the student, whose residual augments the original SONIC action." width="2400" height="927" fetchpriority="high"><span class="method-fade-mask" aria-hidden="true"><i></i><i></i><i></i></span></span></a>
+        </figure>
+        <div class="method-intro">
+          <h2>Keep the prior.<br><span>Learn the correction.</span></h2>
+          <p class="section-description">SONIC provides the whole-body behavior.<br> A perceptive residual adapts it to the ground ahead.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section highlights band" id="highlights" aria-label="Research highlights">
+      <div class="container">
+        <div class="highlight-grid">
+          <article class="highlight-stat"><p class="stat-overline">SIMULATION SUCCESS</p><p class="big-stat">91.6<span>%</span></p><p class="stat-detail">From 58.1% with frozen SONIC.<br>20,758 matched full-clip episodes.</p><div class="mini-comparison" aria-hidden="true"><i style="width:58.1%"></i><i style="width:91.6%"></i></div></article>
+          <article class="highlight-stat"><p class="stat-overline">REAL-WORLD SUCCESS</p><p class="big-stat">117<span>/120</span></p><p class="stat-detail">Completed hardware trials.<br>Planner and VR motion references.</p><div class="trial-dots" aria-hidden="true"></div></article>
+          <article class="highlight-stat"><p class="stat-overline">THE MOTION PRIOR</p><p class="big-stat word-stat">Frozen.</p><p class="stat-detail">Off-the-shelf SONIC stays fixed.<br>Adaptation lives in a joint-action residual.</p><div class="residual-equation" aria-label="action equals SONIC action plus residual"><span>a<sub>SONIC</sub></span><b>+</b><span class="residual-term">Δa</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section real-world" id="real-world" aria-labelledby="real-title">
+      <div class="container">
+        <div class="section-heading"><div><h2 id="real-title">From flat-ground motion.<br>To real-world terrain.</h2></div><p class="heading-aside">The original motion stays unchanged.<br>The depth policy adapts to the ground.</p></div>
+        <div class="gallery-toolbar"><div class="segmented-control" role="group" aria-label="Filter real-world demonstrations"><button class="active" data-filter="all" aria-pressed="true">All demos</button><button data-filter="planner" aria-pressed="false">SONIC Planner</button><button data-filter="vr" aria-pressed="false">VR teleoperation</button></div><span class="gallery-count" id="gallery-count" aria-live="polite">8 demonstrations</span></div>
+        <div class="demo-grid" id="demo-grid">
+          <article class="demo-card" data-category="planner"><div class="media-shell"><video id="demo-stone-up" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/planner-stone-up.jpg" aria-label="Planner-controlled ascent of outdoor stone stairs"><source data-src="assets/videos/planner-stone-up.mp4" type="video/mp4"></video><span class="clip-tag">SONIC PLANNER</span><button class="round-button video-toggle" data-video="demo-stone-up" aria-label="Play stone stair ascent"><svg class="icon"><use href="#play"/></svg></button><button class="expand-video" data-video="demo-stone-up" aria-label="Expand stone stair ascent">⤢</button></div><div class="demo-caption"><h3>Up the stone steps.</h3><span>Outdoor · Stair ascent</span></div></article>
+          <article class="demo-card" data-category="vr"><div class="media-shell"><video id="demo-indoor" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/vr-indoor.jpg" aria-label="Human operator and robot traversing indoor stairs under VR teleoperation"><source data-src="assets/videos/vr-indoor.mp4" type="video/mp4"></video><span class="clip-tag">VR TELEOPERATION</span><button class="round-button video-toggle" data-video="demo-indoor" aria-label="Play indoor stair traversal"><svg class="icon"><use href="#play"/></svg></button><button class="expand-video" data-video="demo-indoor" aria-label="Expand indoor stair traversal">⤢</button></div><div class="demo-caption"><h3>Over the indoor steps.</h3><span>Indoor · Stair traversal</span></div></article>
+          <article class="demo-card" data-category="vr"><div class="media-shell"><video id="demo-grass" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/vr-grass.jpg" aria-label="VR teleoperated robot walking across grass"><source data-src="assets/videos/vr-grass.mp4" type="video/mp4"></video><span class="clip-tag">VR TELEOPERATION</span><button class="round-button video-toggle" data-video="demo-grass" aria-label="Play grass walking"><svg class="icon"><use href="#play"/></svg></button><button class="expand-video" data-video="demo-grass" aria-label="Expand grass walking">⤢</button></div><div class="demo-caption"><h3>On the grass.</h3><span>Outdoor · Grass walking</span></div></article>
+          <article class="demo-card" data-category="planner"><div class="media-shell"><video id="demo-wood-down" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/planner-wood-down.jpg" aria-label="Planner-controlled descent of wooden stairs"><source data-src="assets/videos/planner-wood-down.mp4" type="video/mp4"></video><span class="clip-tag">SONIC PLANNER</span><button class="round-button video-toggle" data-video="demo-wood-down" aria-label="Play wooden stair descent"><svg class="icon"><use href="#play"/></svg></button><button class="expand-video" data-video="demo-wood-down" aria-label="Expand wooden stair descent">⤢</button></div><div class="demo-caption"><h3>Down the wooden steps.</h3><span>Outdoor · Wooden stair descent</span></div></article>
+          <article class="demo-card extra-demo" data-category="planner"><div class="media-shell"><video id="demo-stone-down" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/planner-stone-down.jpg" aria-label="Planner-controlled descent of stone stairs"><source data-src="assets/videos/planner-stone-down.mp4" type="video/mp4"></video><span class="clip-tag">SONIC PLANNER</span><button class="round-button video-toggle" data-video="demo-stone-down" aria-label="Play stone stair descent"><svg class="icon"><use href="#play"/></svg></button><button class="expand-video" data-video="demo-stone-down" aria-label="Expand stone stair descent">⤢</button></div><div class="demo-caption"><h3>Down the stone steps.</h3><span>Outdoor · Stone stair descent</span></div></article>
+          <article class="demo-card extra-demo" data-category="planner"><div class="media-shell"><video id="demo-wood-up" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/planner-wood-up.jpg" aria-label="Planner-controlled robot ascending wooden steps"><source data-src="assets/videos/planner-wood-up.mp4" type="video/mp4"></video><span class="clip-tag">SONIC PLANNER</span><button class="round-button video-toggle" data-video="demo-wood-up" aria-label="Play wooden stair ascent"><svg class="icon"><use href="#play"/></svg></button><button class="expand-video" data-video="demo-wood-up" aria-label="Expand wooden stair ascent">⤢</button></div><div class="demo-caption"><h3>Up the wooden steps.</h3><span>Outdoor · Wooden stair ascent</span></div></article>
+          <article class="demo-card extra-demo" data-category="vr"><div class="media-shell"><video id="demo-vr-up" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/vr-stone-up.jpg" aria-label="VR teleoperated robot ascending stone stairs"><source data-src="assets/videos/vr-stone-up.mp4" type="video/mp4"></video><span class="clip-tag">VR TELEOPERATION</span><button class="round-button video-toggle" data-video="demo-vr-up" aria-label="Play VR stair ascent"><svg class="icon"><use href="#play"/></svg></button><button class="expand-video" data-video="demo-vr-up" aria-label="Expand VR stair ascent">⤢</button></div><div class="demo-caption"><h3>Up the stone steps.</h3><span>Outdoor · VR stair ascent</span></div></article>
+          <article class="demo-card extra-demo" data-category="vr"><div class="media-shell"><video id="demo-vr-down" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/vr-stone-down.jpg" aria-label="VR teleoperated robot descending stone stairs"><source data-src="assets/videos/vr-stone-down.mp4" type="video/mp4"></video><span class="clip-tag">VR TELEOPERATION</span><button class="round-button video-toggle" data-video="demo-vr-down" aria-label="Play VR stair descent"><svg class="icon"><use href="#play"/></svg></button><button class="expand-video" data-video="demo-vr-down" aria-label="Expand VR stair descent">⤢</button></div><div class="demo-caption"><h3>Down the stone steps.</h3><span>Outdoor · VR stair descent</span></div></article>
+        </div>
+        <div class="gallery-bottom"><p>Real hardware. Original playback speed.</p><button class="button secondary" id="show-all-demos" aria-expanded="false" aria-controls="demo-grid">Show all 8 demos <span aria-hidden="true">+</span></button></div>
+      </div>
+    </section>
+
+    <section class="section band terrain-section" id="terrain" aria-labelledby="terrain-title">
+      <div class="container">
+        <div class="center-heading"><h2 id="terrain-title">One motion.<br>Many ways forward.</h2><p class="section-description">The same terrain-independent walking reference,<br class="desktop-break"> executed across six different terrains.</p></div>
+        <div class="motion-grid terrain-grid" aria-label="The same walking motion across six terrains">
+          <figure>
+            <div class="media-shell">
+              <video id="terrain-flat" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/mjlab-gray/walk-flat.jpg" aria-label="Depth student following the same normal walking reference on flat ground"><source data-src="assets/videos/mjlab-gray/walk-flat.mp4" type="video/mp4"></video>
+              <button class="round-button video-toggle" data-video="terrain-flat" aria-label="Play flat ground"><svg class="icon"><use href="#play"/></svg></button>
+            </div>
+            <figcaption>Flat ground<span>01</span></figcaption>
+          </figure>
+          <figure>
+            <div class="media-shell">
+              <video id="terrain-up" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/mjlab-gray/walk-up.jpg" aria-label="Depth student following the same normal walking reference on stair ascent"><source data-src="assets/videos/mjlab-gray/walk-up.mp4" type="video/mp4"></video>
+              <button class="round-button video-toggle" data-video="terrain-up" aria-label="Play stair ascent"><svg class="icon"><use href="#play"/></svg></button>
+            </div>
+            <figcaption>Stair ascent<span>02</span></figcaption>
+          </figure>
+          <figure>
+            <div class="media-shell">
+              <video id="terrain-down" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/mjlab-gray/walk-down.jpg" aria-label="Depth student following the same normal walking reference on stair descent"><source data-src="assets/videos/mjlab-gray/walk-down.mp4" type="video/mp4"></video>
+              <button class="round-button video-toggle" data-video="terrain-down" aria-label="Play stair descent"><svg class="icon"><use href="#play"/></svg></button>
+            </div>
+            <figcaption>Stair descent<span>03</span></figcaption>
+          </figure>
+          <figure>
+            <div class="media-shell">
+              <video id="terrain-slope" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/mjlab-gray/walk-slope.jpg" aria-label="Depth student following the same normal walking reference on slope"><source data-src="assets/videos/mjlab-gray/walk-slope.mp4" type="video/mp4"></video>
+              <button class="round-button video-toggle" data-video="terrain-slope" aria-label="Play slope"><svg class="icon"><use href="#play"/></svg></button>
+            </div>
+            <figcaption>Slope<span>04</span></figcaption>
+          </figure>
+          <figure>
+            <div class="media-shell">
+              <video id="terrain-obstacles" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/mjlab-gray/walk-obstacles.jpg" aria-label="Depth student following the same normal walking reference on discrete obstacles"><source data-src="assets/videos/mjlab-gray/walk-obstacles.mp4" type="video/mp4"></video>
+              <button class="round-button video-toggle" data-video="terrain-obstacles" aria-label="Play discrete obstacles"><svg class="icon"><use href="#play"/></svg></button>
+            </div>
+            <figcaption>Discrete obstacles<span>05</span></figcaption>
+          </figure>
+          <figure>
+            <div class="media-shell">
+              <video id="terrain-rough" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/mjlab-gray/walk-rough.jpg" aria-label="Depth student following the same normal walking reference on rough ground"><source data-src="assets/videos/mjlab-gray/walk-rough.mp4" type="video/mp4"></video>
+              <button class="round-button video-toggle" data-video="terrain-rough" aria-label="Play rough ground"><svg class="icon"><use href="#play"/></svg></button>
+            </div>
+            <figcaption>Rough ground<span>06</span></figcaption>
+          </figure>
+        </div>
+        <div class="center-heading style-heading"><h2>Same stairs.<br>Different styles.</h2><p class="section-description">Terrain adaptation across four whole-body references.</p></div>
+        <div class="motion-grid style-grid" aria-label="Four motion references on ascending stairs">
+          <figure>
+            <div class="media-shell">
+              <video id="motion-walk" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/mjlab-gray/walk-up.jpg" aria-label="Normal walking reference executed on ascending stairs"><source data-src="assets/videos/mjlab-gray/walk-up.mp4" type="video/mp4"></video>
+              <button class="round-button video-toggle" data-video="motion-walk" aria-label="Play normal walking"><svg class="icon"><use href="#play"/></svg></button>
+            </div>
+            <figcaption>Normal walking<span>01</span></figcaption>
+          </figure>
+          <figure>
+            <div class="media-shell">
+              <video id="motion-turn" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/mjlab-gray/jog-turn.jpg" aria-label="Turn-start jog reference executed on ascending stairs"><source data-src="assets/videos/mjlab-gray/jog-turn.mp4" type="video/mp4"></video>
+              <button class="round-button video-toggle" data-video="motion-turn" aria-label="Play turn-start jog"><svg class="icon"><use href="#play"/></svg></button>
+            </div>
+            <figcaption>Turn-start jog<span>02</span></figcaption>
+          </figure>
+          <figure>
+            <div class="media-shell">
+              <video id="motion-asymmetric" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/mjlab-gray/jog-asymmetric.jpg" aria-label="Injured-torso jog reference executed on ascending stairs"><source data-src="assets/videos/mjlab-gray/jog-asymmetric.mp4" type="video/mp4"></video>
+              <button class="round-button video-toggle" data-video="motion-asymmetric" aria-label="Play injured-torso jog"><svg class="icon"><use href="#play"/></svg></button>
+            </div>
+            <figcaption>Injured-torso jog<span>03</span></figcaption>
+          </figure>
+          <figure>
+            <div class="media-shell">
+              <video id="motion-weakened" class="observed-video" muted loop playsinline preload="none" poster="assets/posters/mjlab-gray/walk-weakened.jpg" aria-label="Weakened walking reference executed on ascending stairs"><source data-src="assets/videos/mjlab-gray/walk-weakened.mp4" type="video/mp4"></video>
+              <button class="round-button video-toggle" data-video="motion-weakened" aria-label="Play weakened walking"><svg class="icon"><use href="#play"/></svg></button>
+            </div>
+            <figcaption>Weakened walking<span>04</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section band results-section" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-heading"><div><h2 id="results-title">More ground covered.<br>Motion quality preserved.</h2></div><a class="inline-link" href="assets/paper/perceptive-sonic.pdf" target="_blank" rel="noopener">Evaluation details <svg class="icon"><use href="#external"/></svg></a></div>
+        <div class="result-summary"><div><span class="tiny-label">OVERALL SUCCESS</span><p><span>58.1</span><svg class="icon"><use href="#arrow"/></svg><strong>91.6<small>%</small></strong></p></div><div><span class="tiny-label">OUT-OF-DISTRIBUTION SUCCESS</span><p><span>43.2</span><svg class="icon"><use href="#arrow"/></svg><strong>85.8<small>%</small></strong></p></div></div>
+        <div class="chart-panel"><div class="chart-head"><div><h3>Traversal success, by terrain</h3><p>Full-clip evaluation · Higher is better</p></div><div class="chart-legend"><span><i class="baseline-key"></i>SONIC</span><span><i class="student-key"></i>Depth student</span></div></div><div class="terrain-chart" id="terrain-chart" aria-label="Traversal success by terrain"></div><p class="chart-note">OOD includes random-height stairs and long stair/slope courses. Bars show episode-weighted success.</p></div>
+        <div class="quality-grid"><article><span class="tiny-label">FLAT-GROUND TRACKING</span><p class="quality-value">26.96 <span>mm</span></p><h3>Close to the original motion prior.</h3><p>Depth-student local joint-position error, compared with 26.86 mm for SONIC on flat ground.</p></article><article><span class="tiny-label">STANCE-FOOT SLIP</span><p class="quality-value">49.6<span>% lower</span></p><h3>More stable contact.</h3><p>Mean stance slip falls from 0.09887 to 0.04984 m/s across the evaluated terrains.</p></article></div>
+        <details class="result-details"><summary>View the policy comparison <span aria-hidden="true">+</span></summary><div class="table-scroll"><table><caption>Full-clip simulation evaluation</caption><thead><tr><th scope="col">Policy</th><th scope="col">Success ↑</th><th scope="col">TD support ↑</th><th scope="col">Slip ↓</th><th scope="col">MPJPE-L ↓</th></tr></thead><tbody><tr><th scope="row">SONIC</th><td>58.05%</td><td>59.98%</td><td>0.09887 m/s</td><td>36.267 mm</td></tr><tr><th scope="row">Privileged teacher</th><td>91.53%</td><td>81.97%</td><td>0.05007 m/s</td><td>36.352 mm</td></tr><tr class="our-policy"><th scope="row">Depth student</th><td>91.62%</td><td>81.97%</td><td>0.04984 m/s</td><td>35.933 mm</td></tr></tbody></table></div><p class="chart-note">TD support: landings with at least 50% sole support. MPJPE-L removes pelvis translation while retaining yaw. These all-terrain errors differ from the flat-ground metric above.</p></details>
+      </div>
+    </section>
+
+    <section class="section paper-section" id="paper" aria-labelledby="paper-title">
+      <div class="container paper-layout"><div><p class="eyebrow">The paper</p><h2 id="paper-title">Perceptive SONIC</h2><p class="paper-full-title">Terrain-Aware Residual Adaptation<br>of a Frozen Behavior Foundation Model</p><p class="paper-description">A frozen motion prior, a terrain-aware teacher, and a depth-based student for whole-body humanoid control on uneven ground.</p><div class="paper-actions"><a class="button primary" href="assets/paper/perceptive-sonic.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#document"/></svg> Manuscript PDF</a><a class="button secondary" href="resources.html">Code & resources <svg class="icon"><use href="#arrow"/></svg></a></div><p class="release-note">Working manuscript preview. Public paper and code links will be added upon release.</p><details class="abstract-details"><summary>Read the abstract <span aria-hidden="true">+</span></summary><p>Humanoid behavior foundation models (BFMs) provide coordinated whole-body behavior, but terrain-independent references can prescribe contacts that are incompatible with the current scene. We present Perceptive SONIC, a perceptive joint-action residual framework that reuses off-the-shelf SONIC. This avoids both constructing paired raw/terrain-adapted motion datasets and training an additional tracking prior. A privileged residual teacher retrieves spatial terrain features through separate foot queries and gated cross-attention. Reference-contact annotations supervise stance support and penalize mistimed, insufficient, or repeated contacts, while a swept-clearance reward encourages foot clearance over terrain along upcoming reference-foot paths. Online distillation transfers residual-action means and spatial tokens to a depth-based student. In simulation evaluations spanning diverse motions and terrains, our framework improves success from 58.1% for SONIC to 91.6%, and from 43.2% to 85.8% on out-of-distribution terrains. The student improves terrain traversal and contact continuity while preserving flat-ground motion-tracking quality. On a Unitree G1, the student completes 117 of 120 trials with planned or VR-driven references, achieving 97.5% success.</p></details></div><div class="citation-panel"><div class="citation-head"><span>BibTeX</span><button id="copy-citation" class="copy-button" aria-label="Copy BibTeX citation"><svg class="icon"><use href="#copy"/></svg> Copy</button></div><pre><code id="citation">@misc{zhuang2026perceptivesonic,
+  title = {Perceptive SONIC:
+    Terrain-Aware Residual Adaptation
+    of a Frozen Behavior Foundation Model},
+  author = {Zhuang, Zikun and Lei, Ming
+    and Wang, Jun and Wang, Malin
+    and Lin, Zhiyun},
+  year = {2026},
+  note = {Working manuscript}
+}</code></pre><p id="copy-status" role="status" aria-live="polite">Citation for the current working manuscript.</p></div></div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="brand" href="#top">Perceptive <strong>SONIC</strong><span class="footer-year">2026</span></a><p>SUSTech · OPPO Research Institute · Shandong University</p><a href="#top" class="back-top">Back to top ↑</a></div><div class="container footer-credit">Research builds on <a href="https://nvlabs.github.io/GEAR-SONIC/" target="_blank" rel="noopener">GEAR-SONIC</a>.</div></footer>
+  <dialog id="video-dialog" aria-labelledby="dialog-title"><div class="dialog-toolbar"><p id="dialog-title">Real-world demonstration</p><button id="close-dialog" aria-label="Close video">Close <span aria-hidden="true">×</span></button></div><video id="dialog-video" controls playsinline preload="none"></video></dialog>
+</body>
+</html>

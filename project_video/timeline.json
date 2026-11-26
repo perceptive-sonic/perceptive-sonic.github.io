@@ -1,0 +1,337 @@
+{
+  "title": "Perceptive SONIC",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "voice": "af_heart",
+  "speech_speed": 0.96,
+  "scenes": [
+    {
+      "id": "opening",
+      "kind": "opening",
+      "chapter": "PERCEPTIVE SONIC",
+      "title": "Keep the prior.\nLearn the correction.",
+      "minimum_duration": 8,
+      "lines": [
+        "Meet Perceptive Sonic.",
+        "A frozen whole-body motion prior, adapted to the ground ahead."
+      ],
+      "start": 0.0,
+      "cues": [
+        {
+          "text": "Meet Perceptive Sonic.",
+          "start": 0.65,
+          "end": 2.6999999999999997,
+          "scene_time": 0.65
+        },
+        {
+          "text": "A frozen whole-body motion prior, adapted to the ground ahead.",
+          "start": 2.94,
+          "end": 7.4399999999999995,
+          "scene_time": 2.94
+        }
+      ],
+      "duration": 8.233333333333333
+    },
+    {
+      "id": "idea",
+      "kind": "idea",
+      "chapter": "THE IDEA",
+      "title": "Motion knows the behavior.\nPerception knows the ground.",
+      "minimum_duration": 12,
+      "lines": [
+        "Whole-body motion models capture coordinated behavior. But flat-ground references can ask a robot to step where the terrain offers no support.",
+        "Our idea is simple: keep the motion prior, and learn a terrain-aware action residual."
+      ],
+      "start": 8.233333333333333,
+      "cues": [
+        {
+          "text": "Whole-body motion models capture coordinated behavior. But flat-ground references can ask a robot to step where the terrain offers no support.",
+          "start": 8.883333333333333,
+          "end": 18.708333333333332,
+          "scene_time": 0.65
+        },
+        {
+          "text": "Our idea is simple: keep the motion prior, and learn a terrain-aware action residual.",
+          "start": 18.94833333333333,
+          "end": 24.923333333333332,
+          "scene_time": 10.715
+        }
+      ],
+      "duration": 17.5
+    },
+    {
+      "id": "prior",
+      "kind": "prior",
+      "chapter": "01 / FROZEN PRIOR",
+      "title": "Reuse the whole-body prior.",
+      "minimum_duration": 9,
+      "lines": [
+        "The original Sonic model stays frozen.",
+        "It provides a base action, while the reference and proprioceptive history also condition the residual policy."
+      ],
+      "start": 25.733333333333334,
+      "cues": [
+        {
+          "text": "The original Sonic model stays frozen.",
+          "start": 26.383333333333333,
+          "end": 29.53333333333333,
+          "scene_time": 0.65
+        },
+        {
+          "text": "It provides a base action, while the reference and proprioceptive history also condition the residual policy.",
+          "start": 29.773333333333333,
+          "end": 37.29833333333333,
+          "scene_time": 4.04
+        }
+      ],
+      "duration": 12.366666666666667
+    },
+    {
+      "id": "teacher",
+      "kind": "teacher",
+      "chapter": "02 / PRIVILEGED TEACHER",
+      "title": "Look where the feet go.",
+      "minimum_duration": 13,
+      "lines": [
+        "A privileged teacher reads a local height scan.",
+        "Separate left and right foot queries retrieve terrain features through gated cross-attention.",
+        "The result is a correction tailored to the robot's motion and support."
+      ],
+      "start": 38.1,
+      "cues": [
+        {
+          "text": "A privileged teacher reads a local height scan.",
+          "start": 38.75,
+          "end": 42.075,
+          "scene_time": 0.65
+        },
+        {
+          "text": "Separate left and right foot queries retrieve terrain features through gated cross-attention.",
+          "start": 42.315000000000005,
+          "end": 48.290000000000006,
+          "scene_time": 4.215000000000001
+        },
+        {
+          "text": "The result is a correction tailored to the robot's motion and support.",
+          "start": 48.53,
+          "end": 53.38,
+          "scene_time": 10.43
+        }
+      ],
+      "duration": 16.1
+    },
+    {
+      "id": "objective",
+      "kind": "objective",
+      "chapter": "03 / TERRAIN ADAPTATION",
+      "title": "Adapt the contact.\nPreserve the motion.",
+      "minimum_duration": 10,
+      "lines": [
+        "Reference-contact supervision encourages well-timed, stable support.",
+        "A swept-clearance reward looks along upcoming foot paths, helping the robot clear terrain before touchdown."
+      ],
+      "start": 54.2,
+      "cues": [
+        {
+          "text": "Reference-contact supervision encourages well-timed, stable support.",
+          "start": 54.85,
+          "end": 59.825,
+          "scene_time": 0.65
+        },
+        {
+          "text": "A swept-clearance reward looks along upcoming foot paths, helping the robot clear terrain before touchdown.",
+          "start": 60.065000000000005,
+          "end": 66.965,
+          "scene_time": 5.865
+        }
+      ],
+      "duration": 13.566666666666666
+    },
+    {
+      "id": "student",
+      "kind": "student",
+      "chapter": "04 / ONLINE DISTILLATION",
+      "title": "Transfer actions.\nAnd spatial understanding.",
+      "minimum_duration": 14,
+      "lines": [
+        "Online imitation learning transfers both residual actions and spatial tokens from teacher to student.",
+        "The student uses depth history and proprioception, without privileged terrain maps or foot-state inputs at deployment."
+      ],
+      "start": 67.76666666666667,
+      "cues": [
+        {
+          "text": "Online imitation learning transfers both residual actions and spatial tokens from teacher to student.",
+          "start": 68.41666666666667,
+          "end": 75.71666666666667,
+          "scene_time": 0.65
+        },
+        {
+          "text": "The student uses depth history and proprioception, without privileged terrain maps or foot-state inputs at deployment.",
+          "start": 75.95666666666666,
+          "end": 83.65666666666667,
+          "scene_time": 8.19
+        }
+      ],
+      "duration": 16.7
+    },
+    {
+      "id": "execution",
+      "kind": "execution",
+      "chapter": "05 / RESIDUAL CONTROL",
+      "title": "Depth in.\nTerrain-adapted action out.",
+      "minimum_duration": 9,
+      "lines": [
+        "The final action adds the student's correction to Sonic's action.",
+        "Simple residual control brings perception to the original motion prior."
+      ],
+      "start": 84.46666666666667,
+      "cues": [
+        {
+          "text": "The final action adds the student's correction to Sonic's action.",
+          "start": 85.11666666666667,
+          "end": 89.51666666666668,
+          "scene_time": 0.65
+        },
+        {
+          "text": "Simple residual control brings perception to the original motion prior.",
+          "start": 89.75666666666667,
+          "end": 94.78166666666668,
+          "scene_time": 5.290000000000001
+        }
+      ],
+      "duration": 11.133333333333333
+    },
+    {
+      "id": "simulation",
+      "kind": "simulation",
+      "chapter": "SIMULATION / SAME REFERENCE",
+      "title": "One motion. Many terrains.",
+      "minimum_duration": 9,
+      "lines": [
+        "In simulation, one unchanged walking reference traverses stairs, slopes, obstacles, and rough ground."
+      ],
+      "start": 95.6,
+      "cues": [
+        {
+          "text": "In simulation, one unchanged walking reference traverses stairs, slopes, obstacles, and rough ground.",
+          "start": 96.25,
+          "end": 103.625,
+          "scene_time": 0.65
+        }
+      ],
+      "duration": 9.0
+    },
+    {
+      "id": "styles",
+      "kind": "styles",
+      "chapter": "SIMULATION / DIFFERENT REFERENCES",
+      "title": "Same stairs. Different styles.",
+      "minimum_duration": 7,
+      "lines": [
+        "The same policy also follows distinct whole-body motion styles."
+      ],
+      "start": 104.6,
+      "cues": [
+        {
+          "text": "The same policy also follows distinct whole-body motion styles.",
+          "start": 105.25,
+          "end": 109.8,
+          "scene_time": 0.65
+        }
+      ],
+      "duration": 7.0
+    },
+    {
+      "id": "planner",
+      "kind": "planner",
+      "chapter": "REAL ROBOT / SONIC PLANNER",
+      "title": "From flat-ground motion.\nTo real-world terrain.",
+      "minimum_duration": 11,
+      "lines": [
+        "On a real Unitree G1, the depth policy climbs and descends stone and wooden steps with planned motion references."
+      ],
+      "start": 111.6,
+      "cues": [
+        {
+          "text": "On a real Unitree G1, the depth policy climbs and descends stone and wooden steps with planned motion references.",
+          "start": 112.25,
+          "end": 120.1,
+          "scene_time": 0.65
+        }
+      ],
+      "duration": 11.0
+    },
+    {
+      "id": "teleoperation",
+      "kind": "teleoperation",
+      "chapter": "REAL ROBOT / VR TELEOPERATION",
+      "title": "Human motion.\nTerrain-adaptive execution.",
+      "minimum_duration": 11,
+      "lines": [
+        "It also supports live whole-body virtual-reality teleoperation, on indoor stairs and outdoors on grass."
+      ],
+      "start": 122.6,
+      "cues": [
+        {
+          "text": "It also supports live whole-body virtual-reality teleoperation, on indoor stairs and outdoors on grass.",
+          "start": 123.25,
+          "end": 130.725,
+          "scene_time": 0.65
+        }
+      ],
+      "duration": 11.0
+    },
+    {
+      "id": "results",
+      "kind": "results",
+      "chapter": "EVALUATION",
+      "title": "More ground covered.\nMotion quality preserved.",
+      "minimum_duration": 13,
+      "lines": [
+        "Overall simulation success rises from fifty-eight point one to ninety-one point six percent.",
+        "On hardware, the policy completes one hundred and seventeen of one hundred and twenty trials."
+      ],
+      "start": 133.6,
+      "cues": [
+        {
+          "text": "Overall simulation success rises from fifty-eight point one to ninety-one point six percent.",
+          "start": 134.25,
+          "end": 140.925,
+          "scene_time": 0.65
+        },
+        {
+          "text": "On hardware, the policy completes one hundred and seventeen of one hundred and twenty trials.",
+          "start": 141.165,
+          "end": 147.465,
+          "scene_time": 7.565
+        }
+      ],
+      "duration": 14.666666666666666
+    },
+    {
+      "id": "closing",
+      "kind": "closing",
+      "chapter": "PERCEPTIVE SONIC",
+      "title": "Keep the prior.\nLearn the correction.",
+      "minimum_duration": 7,
+      "lines": [
+        "Perceptive Sonic. Keep the prior. Learn the correction."
+      ],
+      "start": 148.26666666666665,
+      "cues": [
+        {
+          "text": "Perceptive Sonic. Keep the prior. Learn the correction.",
+          "start": 148.91666666666666,
+          "end": 152.74166666666665,
+          "scene_time": 0.65
+        }
+      ],
+      "duration": 7.0
+    }
+  ],
+  "duration": 155.26666666666665,
+  "voice_engine": "Kokoro-82M / local CPU inference / af_heart"
+}

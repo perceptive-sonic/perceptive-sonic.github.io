@@ -1,0 +1,66 @@
+{
+  "flat": {
+    "label": "Flat",
+    "n": 2048,
+    "success_pct": {
+      "sonic_v8": 95.3125,
+      "student_v8": 95.263671875
+    }
+  },
+  "inverse_pyramid_stairs": {
+    "label": "Stair ascent",
+    "n": 2048,
+    "success_pct": {
+      "sonic_v8": 5.419921875,
+      "student_v8": 90.72265625
+    }
+  },
+  "pyramid_stairs": {
+    "label": "Stair descent",
+    "n": 2048,
+    "success_pct": {
+      "sonic_v8": 67.529296875,
+      "student_v8": 94.53125
+    }
+  },
+  "discrete_obstacles": {
+    "label": "Discrete obstacles",
+    "n": 2048,
+    "success_pct": {
+      "sonic_v8": 80.6640625,
+      "student_v8": 95.5078125
+    }
+  },
+  "random_grid": {
+    "label": "Random grid",
+    "n": 2048,
+    "success_pct": {
+      "sonic_v8": 27.734375,
+      "student_v8": 92.578125
+    }
+  },
+  "rough": {
+    "label": "Rough terrain",
+    "n": 2048,
+    "success_pct": {
+      "sonic_v8": 85.83984375,
+      "student_v8": 94.775390625
+    }
+  },
+  "rough_pyramid_slope": {
+    "label": "Slope",
+    "n": 2048,
+    "success_pct": {
+      "sonic_v8": 90.4296875,
+      "student_v8": 96.240234375
+    }
+  },
+  "ood": {
+    "label": "OOD Terrains",
+    "n": 6422,
+    "success_pct": {
+      "sonic_v8": 43.2108377452507,
+      "student_v8": 85.79881656804734
+    }
+  }
+}

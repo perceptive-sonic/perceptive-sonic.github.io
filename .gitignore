@@ -1,0 +1,16 @@
+# Website media is part of the standalone site, unlike training recordings.
+!assets/videos/
+!assets/videos/*.mp4
+!assets/videos/mjlab-gray/
+!assets/videos/mjlab-gray/*.mp4
+
+# Generated sharing packages and machine-local deployment state.
+/releases/
+/preview-deployment.json
+
+__pycache__/
+*.py[cod]
+
+# Local website sharing archives.
+/perceptive-sonic-preview-*.zip
+/perceptive-sonic-preview-*.tar.gz

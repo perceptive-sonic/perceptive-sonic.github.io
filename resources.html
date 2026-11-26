@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manuscript and release resources for Perceptive SONIC.">
+  <meta name="theme-color" content="#fafafa">
+  <title>Resources · Perceptive SONIC</title>
+  <link rel="icon" href="assets/robot-favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/robot-favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="shortcut icon" href="assets/robot-favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav-shell"><nav class="nav" aria-label="Resource navigation"><a class="brand" href="index.html">Perceptive <strong>SONIC</strong></a><a class="nav-cta" href="index.html#paper" style="margin-left:auto">Project home ↗</a></nav></header>
+  <main class="resource-page"><div class="container">
+    <span class="release-status">RELEASE PREVIEW</span>
+    <h1>Paper & resources.</h1>
+    <p class="resource-intro">Terrain-aware residual adaptation of a frozen behavior foundation model.</p>
+    <section class="resource-block" aria-labelledby="manuscript-heading"><h2 id="manuscript-heading">The manuscript</h2><p>This local preview includes the current working manuscript. A public paper link and final citation metadata will be added when available.</p><a class="button primary" href="assets/paper/perceptive-sonic.pdf" target="_blank" rel="noopener">Read the manuscript ↗</a></section>
+    <section class="resource-block" aria-labelledby="code-heading"><h2 id="code-heading">Code & checkpoints</h2><p>The public repository link has not been announced. The local <code>release/v0.1.0</code> checkout contains:</p><ul><li>Privileged teacher training with PPO and depth-student training with online DAgger.</li><li>Teacher and depth-student checkpoints, plus the student's ONNX export.</li><li>Example motions, checkpoint playback, and video recording scripts.</li><li>Unitree G1 onboard deployment and keyboard, gamepad, and VR operation guides.</li></ul><p>In the local repository, start with <code>README.md</code> or <code>README_zh.md</code>. Deployment instructions are in <code>deploy/README.md</code>. External SONIC weights and source motion datasets are obtained separately from their original providers.</p></section>
+    <section class="resource-block" aria-labelledby="requirements-heading"><h2 id="requirements-heading">Research environment</h2><p>The release targets Linux with an NVIDIA GPU, Python 3.11, Isaac Sim 5.1, and Isaac Lab 2.3. It uses the original GEAR-SONIC checkpoint and a 29-joint Unitree G1.</p><p>Useful upstream resources: <a href="https://github.com/NVlabs/GR00T-WholeBodyControl" target="_blank" rel="noopener">GEAR-SONIC source</a>, <a href="https://huggingface.co/nvidia/GEAR-SONIC" target="_blank" rel="noopener">SONIC model weights</a>, and <a href="https://docs.nvidia.com/isaaclab/2.3/isaac-lab/local-installation" target="_blank" rel="noopener">Isaac Lab installation</a>.</p></section>
+    <a class="resource-back" href="index.html">← Back to the project</a>
+  </div></main>
+  <footer><div class="container footer-inner"><a class="brand" href="index.html">Perceptive <strong>SONIC</strong></a><p>SUSTech · Shandong University</p></div></footer>
+</body>
+</html>

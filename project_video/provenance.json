@@ -1,0 +1,40 @@
+{
+  "project": "Perceptive SONIC project film",
+  "publication": "Local review artifact only; no external publication",
+  "visual_sources": {
+    "main_diagram": "../perceptive_sonic_paper/figures/figure-1.pdf (Figure 2 in the manuscript)",
+    "contact_events": "../perceptive_sonic_paper/figures/sidecar_contact_states_4x3.pdf",
+    "swept_clearance": "../perceptive_sonic_paper/figures/swept_clearance_teacher_f.pdf",
+    "high_resolution_simulation": "policy/student/videos/G1_motions/1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621_L5_*.mp4",
+    "motion_styles": "website/assets/videos/{walk-up,jog-turn,jog-asymmetric,walk-weakened}.mp4",
+    "real_robot": "website/assets/videos/{planner-stone-up,planner-wood-down,vr-stone-up,vr-indoor,vr-grass}.mp4",
+    "video_processing_history": "website/assets/provenance.json",
+    "fonts": "website/assets/fonts/Inter* (SIL Open Font License)"
+  },
+  "claims": {
+    "source": "../perceptive_sonic_paper/sections/abstract.tex, sections/method.tex, tables/main_results.tex, tables/hardware.tex",
+    "simulation_success_sonic_percent": 58.1,
+    "simulation_success_student_percent": 91.6,
+    "ood_success_sonic_percent": 43.2,
+    "ood_success_student_percent": 85.8,
+    "hardware_completed": 117,
+    "hardware_trials": 120
+  },
+  "narration": {
+    "engine": "Kokoro-82M, local CPU inference",
+    "voice": "af_heart",
+    "language": "American English",
+    "style": "Female, calm research presentation",
+    "model_source": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "model_license": "Apache-2.0",
+    "script_uploaded_to_tts_service": false
+  },
+  "editing": {
+    "resolution": [1920, 1080],
+    "fps": 30,
+    "source_footage_speed": "1x; short clips may loop",
+    "diagram_animation": "Sequential opacity reveals and eased movement of exact paper-figure crops",
+    "captions": "Sentence-aligned English subtitles from measured synthesized audio durations",
+    "music": "None"
+  }
+}

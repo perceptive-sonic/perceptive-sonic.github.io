@@ -1,0 +1,12 @@
+{
+  "generator": "Built-in imagegen",
+  "prompt": "Create a single original cartoon humanoid robot HEAD favicon for the Perceptive SONIC robotics research website. This is a raster image asset, square composition, transparent background. A friendly compact front-facing robot head, inspired by the general proportions of a modern white-and-gray humanoid robot, with a rounded white helmet shell, very dark slate face visor (#203342), two simple large warm orange glowing eyes (#BD6C29), teal ear panels (#187C70), and a small orange top sensor. Clean flat cartoon illustration, thick smooth outlines, bold solid shapes, minimal detail, no gradients or very subtle shading only. The head should fill 85–90 percent of the canvas with balanced narrow padding, visibly recognizable at 16x16 and 32x32 pixels. Head only, no torso, no arms, no scenery, no framing circle or colored square background, no text, no letters, no logos, no watermark. One centered robot face only, not a contact sheet or multiple icons.",
+  "transparent_background": true,
+  "source": "robot-favicon-source.png",
+  "exports": [
+    "robot-favicon-16.png",
+    "robot-favicon-32.png",
+    "robot-favicon.ico"
+  ],
+  "purpose": "Browser tab favicon for Perceptive SONIC"
+}

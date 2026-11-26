@@ -1,0 +1,248 @@
+{
+  "source_root": "/home/S9064229/humanoid/perceptive_sonic_mjlab/outputs/videos/v6_four_motions_L6_m29999_gray_noghost_rgbdepth_20261028",
+  "backend": "MuJoCo / mjlab",
+  "checkpoint": "/home/S9064229/humanoid_oppo/oppo_grail/logs/rsl_rl/student/dagger/2026-10-15_11-26-17_postrack_dagger_r0_d2cv9_proprioq_pathprog050_tok10temporal_actorl_m28500_env4096_motion4096_30k_dist2_g0g1/model_29999.pt",
+  "show_reference": false,
+  "uniform_gray_terrain": true,
+  "playback_speed": 1.0,
+  "clips": [
+    {
+      "name": "walk-flat",
+      "source_video": "/home/S9064229/humanoid/perceptive_sonic_mjlab/outputs/videos/v6_four_motions_L6_m29999_gray_noghost_rgbdepth_20261028/success/1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621/L6/flat/student_80_m0003_L6_flat_T4_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621_20261028_093847_309135.mp4",
+      "motion_key": "1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "terrain": "flat",
+      "level": 6,
+      "terrain_variant": 4,
+      "seed": 42,
+      "start_seconds": 6.0,
+      "duration_seconds": 4,
+      "source_duration_seconds": 10.0,
+      "crop": [
+        160,
+        120,
+        320,
+        320
+      ],
+      "output_size": [
+        480,
+        480
+      ],
+      "fps": 25,
+      "gif_fps": 20,
+      "source_episode_id": "80_m0003_L6_flat_T4_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "recording": "existing gray_noghost RGB clip"
+    },
+    {
+      "name": "walk-up",
+      "source_video": "/home/S9064229/humanoid/perceptive_sonic_mjlab/outputs/videos/v6_four_motions_L6_m29999_gray_noghost_rgbdepth_20261028/success/1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621/L6/inverse_pyramid_stairs/student_82_m0003_L6_inverse_pyramid_stairs_T15_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621_20261028_093846_836302.mp4",
+      "motion_key": "1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "terrain": "inverse_pyramid_stairs",
+      "level": 6,
+      "terrain_variant": 15,
+      "seed": 42,
+      "start_seconds": 6.0,
+      "duration_seconds": 4,
+      "source_duration_seconds": 10.0,
+      "crop": [
+        160,
+        120,
+        320,
+        320
+      ],
+      "output_size": [
+        480,
+        480
+      ],
+      "fps": 25,
+      "gif_fps": 20,
+      "source_episode_id": "82_m0003_L6_inverse_pyramid_stairs_T15_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "recording": "existing gray_noghost RGB clip"
+    },
+    {
+      "name": "walk-down",
+      "source_video": "/home/S9064229/humanoid/perceptive_sonic_mjlab/outputs/videos/v6_four_motions_L6_m29999_gray_noghost_rgbdepth_20261028/success/1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621/L6/pyramid_stairs/student_81_m0003_L6_pyramid_stairs_T11_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621_20261028_093907_403523.mp4",
+      "motion_key": "1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "terrain": "pyramid_stairs",
+      "level": 6,
+      "terrain_variant": 11,
+      "seed": 42,
+      "start_seconds": 6.0,
+      "duration_seconds": 4,
+      "source_duration_seconds": 10.0,
+      "crop": [
+        160,
+        120,
+        320,
+        320
+      ],
+      "output_size": [
+        480,
+        480
+      ],
+      "fps": 25,
+      "gif_fps": 20,
+      "source_episode_id": "81_m0003_L6_pyramid_stairs_T11_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "recording": "existing gray_noghost RGB clip"
+    },
+    {
+      "name": "walk-slope",
+      "source_video": "/home/S9064229/humanoid/perceptive_sonic_mjlab/outputs/videos/v6_four_motions_L6_m29999_gray_noghost_rgbdepth_20261028/success/1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621/L6/rough_pyramid_slope/student_83_m0003_L6_rough_pyramid_slope_T19_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621_20261028_093946_310532.mp4",
+      "motion_key": "1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "terrain": "rough_pyramid_slope",
+      "level": 6,
+      "terrain_variant": 19,
+      "seed": 42,
+      "start_seconds": 6.0,
+      "duration_seconds": 4,
+      "source_duration_seconds": 10.0,
+      "crop": [
+        160,
+        120,
+        320,
+        320
+      ],
+      "output_size": [
+        480,
+        480
+      ],
+      "fps": 25,
+      "gif_fps": 20,
+      "source_episode_id": "83_m0003_L6_rough_pyramid_slope_T19_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "recording": "existing gray_noghost RGB clip"
+    },
+    {
+      "name": "walk-obstacles",
+      "source_video": "/home/S9064229/humanoid/perceptive_sonic_mjlab/outputs/videos/v6_four_motions_L6_m29999_gray_noghost_rgbdepth_20261028/success/1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621/L6/discrete_obstacles/student_84_m0003_L6_discrete_obstacles_T22_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621_20261028_093756_585954.mp4",
+      "motion_key": "1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "terrain": "discrete_obstacles",
+      "level": 6,
+      "terrain_variant": 22,
+      "seed": 42,
+      "start_seconds": 6.0,
+      "duration_seconds": 4,
+      "source_duration_seconds": 10.0,
+      "crop": [
+        160,
+        120,
+        320,
+        320
+      ],
+      "output_size": [
+        480,
+        480
+      ],
+      "fps": 25,
+      "gif_fps": 20,
+      "source_episode_id": "84_m0003_L6_discrete_obstacles_T22_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "recording": "existing gray_noghost RGB clip"
+    },
+    {
+      "name": "walk-rough",
+      "source_video": "/home/S9064229/humanoid/perceptive_sonic_mjlab/outputs/videos/v6_four_motions_L6_m29999_gray_noghost_rgbdepth_20261028/success/1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621/L6/rough/student_86_m0003_L6_rough_T28_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621_20261028_093936_078402.mp4",
+      "motion_key": "1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "terrain": "rough",
+      "level": 6,
+      "terrain_variant": 28,
+      "seed": 42,
+      "start_seconds": 6.0,
+      "duration_seconds": 4,
+      "source_duration_seconds": 10.0,
+      "crop": [
+        160,
+        120,
+        320,
+        320
+      ],
+      "output_size": [
+        480,
+        480
+      ],
+      "fps": 25,
+      "gif_fps": 20,
+      "source_episode_id": "86_m0003_L6_rough_T28_1.3.Basic_Gait_Category__1.3.1.Normal_Walking__BG_Normal_Walking_00621",
+      "recording": "existing gray_noghost RGB clip"
+    },
+    {
+      "name": "jog-turn",
+      "source_video": "/home/S9064229/humanoid/perceptive_sonic_mjlab/outputs/videos/v6_four_motions_L6_m29999_gray_noghost_rgbdepth_20261028/success/turn_start_jog_135_001__A030/L6/inverse_pyramid_stairs/student_274_m0011_L6_inverse_pyramid_stairs_T15_turn_start_jog_135_001__A030_20261028_094210_657886.mp4",
+      "motion_key": "turn_start_jog_135_001__A030",
+      "terrain": "inverse_pyramid_stairs",
+      "level": 6,
+      "terrain_variant": 15,
+      "seed": 42,
+      "start_seconds": 0.65,
+      "duration_seconds": 3.0,
+      "source_duration_seconds": 4.38,
+      "crop": [
+        160,
+        120,
+        320,
+        320
+      ],
+      "output_size": [
+        480,
+        480
+      ],
+      "fps": 25,
+      "gif_fps": 20,
+      "source_episode_id": "274_m0011_L6_inverse_pyramid_stairs_T15_turn_start_jog_135_001__A030",
+      "recording": "existing gray_noghost RGB clip"
+    },
+    {
+      "name": "jog-asymmetric",
+      "source_video": "/home/S9064229/humanoid/perceptive_sonic_mjlab/outputs/videos/v6_four_motions_L6_m29999_gray_noghost_rgbdepth_20261028/success/injured_torso_jog_ff_loop_180_R_001__A214_M/L6/inverse_pyramid_stairs/student_10_m0000_L6_inverse_pyramid_stairs_T15_injured_torso_jog_ff_loop_180_R_001__A214_M_20261028_094126_212533.mp4",
+      "motion_key": "injured_torso_jog_ff_loop_180_R_001__A214_M",
+      "terrain": "inverse_pyramid_stairs",
+      "level": 6,
+      "terrain_variant": 15,
+      "seed": 42,
+      "start_seconds": 0.1,
+      "duration_seconds": 2.74,
+      "source_duration_seconds": 2.84,
+      "crop": [
+        160,
+        120,
+        320,
+        320
+      ],
+      "output_size": [
+        480,
+        480
+      ],
+      "fps": 25,
+      "gif_fps": 20,
+      "source_episode_id": "10_m0000_L6_inverse_pyramid_stairs_T15_injured_torso_jog_ff_loop_180_R_001__A214_M",
+      "recording": "existing gray_noghost RGB clip"
+    },
+    {
+      "name": "walk-weakened",
+      "source_video": "/home/S9064229/humanoid_oppo/oppo_grail/outputs/website_mjlab_gray_noghost_20261116/success/walk_forward_weakend_sick_002__A002/L6/inverse_pyramid_stairs/student_website_weakened_v9_m29999_L6_T15_20261116_110325_791572.mp4",
+      "source_motion_pkl": "/home/S9064229/humanoid_oppo/combined_motion_foot_support_no_slow_no_net_split_seed42_v9/test/walk_forward_weakend_sick_002__A002.pkl",
+      "source_motion_npz": "/home/S9064229/humanoid_oppo/oppo_grail/outputs/website_mjlab_gray_noghost_20261116/walk_forward_weakend_sick_002__A002.npz",
+      "motion_key": "walk_forward_weakend_sick_002__A002",
+      "terrain": "inverse_pyramid_stairs",
+      "level": 6,
+      "terrain_variant": 15,
+      "seed": 42,
+      "start_seconds": 6.0,
+      "duration_seconds": 4,
+      "source_duration_seconds": 10.0,
+      "crop": [
+        160,
+        120,
+        320,
+        320
+      ],
+      "output_size": [
+        480,
+        480
+      ],
+      "fps": 25,
+      "gif_fps": 20,
+      "source_episode_id": "website_weakened_v9_m29999_L6_T15",
+      "recording": "new v9 weakened-walking capture using the original mjlab record_videos.py with gray terrain and show_reference=False",
+      "recording_job": "/home/S9064229/humanoid_oppo/oppo_grail/outputs/website_mjlab_gray_noghost_20261116/recording-config.json"
+    }
+  ],
+  "motion_selection_note": "Weakened walking is retained. Its v9 reference walk_forward_weakend_sick_002__A002 was recorded separately at L6 with the same m29999 Student checkpoint."
+}
