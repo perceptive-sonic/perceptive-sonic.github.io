@@ -21,7 +21,7 @@
     "assets/fonts/inter-tight-latin.ttf": "b81b73dcb64df3c230cabade7df6c5773bf863233f24c9ee51087519f1f88b6f",
     "assets/mjlab-simulation-provenance.json": "9da919291cfc3821265802e42e0069ae6df538bf39185b774d592460e17e55b2",
     "assets/mjlab-simulation.json": "4e8e54262677047c7b2ca5caee76d0f5247b15dc9dcbb034d05800a12a3c456f",
-    "assets/paper/perceptive-sonic.pdf": "e348f8f0d8f5f52e68219a16947417eff6fa61a69b4d6ff309a190544a24c6e5",
+    "assets/paper/perceptive-sonic.pdf": "14a8605846eccc6b5451d2e4ef7c264000f0d4506ad002d72d6c592492677090",
     "assets/paper-palette.json": "4967e5be32d6eb3f0780175400c5fc8ba99ea02b570360c6de6586501baf5c41",
     "assets/perceptive_sonic_paper_baseline1_figure-1.pptx": "9e81c111d0a14c7c2d2dfbf87dfd943f2017baa1fad3035ff37984725729ab8e",
     "assets/posters/jog-asymmetric.jpg": "12e436c480b6757e98f94acb584c4d3779d86189bc36d4165052fc2c0e302341",
@@ -83,7 +83,7 @@
     "assets/videos/walk-slope.mp4": "e3d9be5c8213ccfb656dd58649c56008065d9454eed2b796e8c027899655e848",
     "assets/videos/walk-up.mp4": "4f5c18efd1a698d9158b34eb8abd676bcfc2b480626a74fcd63b50c48d56fa82",
     "assets/videos/walk-weakened.mp4": "39475f0e9dcbcec3b04f3905dd38d7572e47c6970d431ac0aa3534695a823f1e",
-    "index.html": "6125c62b3759469baae4ad740ba258e44ab6b2c90332ba4eb124f2e1830ff176",
+    "index.html": "872fed160849e78f244baef3fbddfa7039595220488661026c89f9d58d91941d",
     "page-transitions.js": "f3f0a93e1e71cf6f21bf9e37a52a8556dc7f67372b08a00a047e6cd010af76b1",
     "previews/desktop-method.jpg": "02c2f63d9cbbf37a3c6837a9c8271ecf51c2765ce45aa6385db1458767781171",
     "previews/desktop-real-world.jpg": "44f2b188990fc6f26e08092cde4e09809c2af80dffdfe2a651d7834e755ad981",
@@ -105,11 +105,11 @@
     "project_video/render.py": "a33aa943fa430ecf55867943d3daf83e9ac9c88b42e246b142878b288f0b4970",
     "project_video/storyboard.json": "3a3e6627d93e0aa1d7e81cb683a444c179d1e0a4698980434e83a81c0dd0598d",
     "project_video/timeline.json": "92e997286063ce7d3cdeaf5ae70fda9eb226236efb2db41dcee3b40cb506ef2a",
-    "resources.html": "4366f1fdcfc8c642545657cd7436bc0ed5aef36192ef8fb9af25b229026f67e7",
+    "resources.html": "86079ad80ce5322417f085f337d6479aeb7d2b4c87c351a9c45e80afea875d2b",
     "scripts/package_preview.py": "99cb3c6c4d6d085a74d63c574c6a6e785761be0e0e08aa2a17f288f862d57284",
     "scripts/prepare_assets.py": "66f5e35baaf670bac3bad1ccf22a0f010959728229b9f110e9a5646d1aa6d8ab",
     "scripts/prepare_mjlab_gifs.py": "aecbc6d6912173d14a4c20d1677203f62af4a5665cf3b0485edd82a32e1ffc74",
-    "styles.css": "ce91aec118bbbef24044760928840f2589f4708e2a461df71c7014575d2d9170"
+    "styles.css": "d3ab13cdaefa20ea734fb42c6c6dfeaf4f02002c9bcb2af609efb7ec0454f8b5"
   },
   "local_resource_references_verified": 60,
   "excluded": [

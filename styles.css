@@ -190,7 +190,14 @@ h3 {
   border: 1px solid transparent;
   transition: background .2s,transform .2s;
 }
-.button:hover {
+.button:disabled {
+  color: var(--muted);
+}
+.button.primary:disabled {
+  color: #fff;
+  background: var(--accent);
+}
+.button:not(:disabled):hover {
   transform: translateY(-1px);
 }
 .primary {
@@ -205,7 +212,7 @@ h3 {
   border-color: var(--hair);
   background: transparent;
 }
-.secondary:hover {
+.secondary:not(:disabled):hover {
   background: #e7f0ed;
   color: var(--ink);
 }
@@ -336,10 +343,14 @@ h1>span {
 }
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 20px;
   margin-top: 26px;
+}
+.hero-actions .button {
+  white-space: nowrap;
 }
 .hero-stage {
   margin-top: 48px;
@@ -2008,9 +2019,6 @@ body:has(dialog[open]) {
   .hero .authors-block {
     padding-top: 22px;
   }
-  .hero-actions {
-    flex-wrap: wrap;
-  }
   .hero-stage {
     margin-top: 34px;
   }
@@ -2043,7 +2051,7 @@ body:has(dialog[open]) {
   transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s;
 }
 @media (hover:hover) {
-  .hero-actions .button:hover { transform: translateY(-2px); }
+  .hero-actions .button:not(:disabled):hover { transform: translateY(-2px); }
   .demo-card:hover .media-shell, .terrain-grid figure:hover .media-shell, .motion-grid figure:hover .media-shell {
     transform: translateY(-3px);
     box-shadow: 0 12px 26px -20px #20334277;
