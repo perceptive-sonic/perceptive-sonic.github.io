@@ -575,10 +575,12 @@ h1>span {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  font-size: 27px;
-  font-family: Arial,sans-serif;
   background: #ffffffc9;
   color: var(--ink);
+}
+.expand-video .icon {
+  width: 18px;
+  height: 18px;
 }
 .expand-video:hover {
   background: #fff;
@@ -1383,7 +1385,10 @@ body:has(dialog[open]) {
     height: 28px;
     top: 10px;
     right: 10px;
-    font-size: 23px;
+  }
+  .expand-video .icon {
+    width: 16px;
+    height: 16px;
   }
   .gallery-bottom>p {
     font-size: 9px;
