@@ -352,6 +352,9 @@ h1>span {
 .hero-actions .button {
   white-space: nowrap;
 }
+.hero-actions a.secondary {
+  background: #fff;
+}
 .hero-stage {
   margin-top: 48px;
 }
